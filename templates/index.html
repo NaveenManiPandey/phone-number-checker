@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phone Number Checker By Naveen</title>
+
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='background.jpg') }}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-top: 40vh;
+            font-size: 40px;
+        }
+    </style>
+</head>
+
+<body>   <!-- 👈 inline background hata diya -->
+
+    <h2>📞 Phone Number Checker By Naveen</h2>
+
+    <form method="POST">
+        <input type="text" name="number" placeholder="+919876543210" required>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if result %}
+        <hr>
+        {% if result.error %}
+            <p style="color:red">{{ result.error }}</p>
+        {% else %}
+            <p style="color:blue">Valid: {{ result.valid }}</p>
+            <p style="color:blue">Possible: {{ result.possible }}</p>
+            <p style="color:blue">E164: {{ result.e164 }}</p>
+            <p style="color:blue">National: {{ result.national }}</p>
+            <p style="color:blue">International: {{ result.international }}</p>
+            <p style="color:blue">Region: {{ result.region }}</p>
+            <p style="color:blue">Carrier: {{ result.carrier }}</p>
+        {% endif %}
+    {% endif %}
+
+    <h1><p style="color:black">FOLLOW ON IG - @naveen_mani_pandey</p></h1><br>
+    <b>for further information or about more detail such as local address of user <br>
+   <b> <a href="https://whatsapp.com/channel/0029VbBdULzAu3aGYHTQD11o"></b>
+        Go broadcast channel there you will get the link to contact
+    </a></b>
+
+</body>
+</html>
